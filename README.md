@@ -49,7 +49,7 @@ Architecture for the binary
 #### Default value
 
 ```YAML
-keepalived_exporter_arch: "{{ 'arm64' if ansible_facts['architecture'] in ['aarch64', 'arm64'] else 'amd64' }}"
+keepalived_exporter_arch: "{{ {'x86_64': 'amd64'}.get(ansible_facts['architecture'], 'amd64') }}"
 ```
 
 ### keepalived_exporter_args

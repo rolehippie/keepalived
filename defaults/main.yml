@@ -48,7 +48,7 @@ keepalived_exporter_enabled: true
 keepalived_exporter_version: 0.7.1
 
 # @var keepalived_exporter_arch:description: Architecture for the binary
-keepalived_exporter_arch: "{{ 'arm64' if ansible_facts['architecture'] in ['aarch64', 'arm64'] else 'amd64' }}"
+keepalived_exporter_arch: "{{ {'x86_64': 'amd64'}.get(ansible_facts['architecture'], 'amd64') }}"
 
 # @var keepalived_exporter_download:description: URL to the keepalived exporter to install
 keepalived_exporter_download: "https://github.com/gen2brain/keepalived_exporter/releases/download/v{{ keepalived_exporter_version }}/keepalived_exporter-{{ keepalived_exporter_version }}-{{ keepalived_exporter_arch }}.tar.gz"
